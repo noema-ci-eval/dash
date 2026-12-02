@@ -1,18 +1,12 @@
 name: Dash Testing
 
-on:
-  push:
-    branches:
-      - dev
-      - master
-  pull_request:
-  workflow_dispatch:
+on: push
 
 jobs:
 
   changes_filter:
     name: Detect Relevant Path Changes
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       # This output will be 'true' if files in the 'table_related_paths' list changed, 'false' otherwise.
       table_paths_changed: ${{ steps.filter.outputs.table_related_paths }}
@@ -44,7 +38,7 @@ jobs:
 
   build:
     name: Build Dash Package
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
       artifact_name: dash-packages
@@ -97,7 +91,7 @@ jobs:
 
   test-typing:
     name: Typing Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build
     timeout-minutes: 30
     strategy:
@@ -149,7 +143,7 @@ jobs:
       (github.event_name == 'push' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/dev')) ||
       needs.changes_filter.outputs.background_cb_changed == 'true'
     timeout-minutes: 30
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -282,7 +276,7 @@ jobs:
       (github.event_name == 'push' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/dev')) ||
       needs.changes_filter.outputs.backend_cb_changed == 'true'
     timeout-minutes: 30
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -384,7 +378,7 @@ jobs:
     if: |
       (github.event_name == 'push' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/dev')) ||
       needs.changes_filter.outputs.table_paths_changed == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -441,7 +435,7 @@ jobs:
     if: |
       (github.event_name == 'push' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/dev')) ||
       needs.changes_filter.outputs.table_paths_changed == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
